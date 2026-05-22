@@ -70,6 +70,31 @@ end
 - NDJSON: blank lines are skipped. Each non-empty line is parsed with Ruby's standard `json` library.
 - CSV: `headers: true` by default yields hashes. `headers: false` yields arrays. Quoted newlines are supported.
 
+## Memory Benchmark
+
+From a source checkout, run the benchmark with:
+
+```sh
+ruby benchmark/memory.rb 250000
+```
+
+The benchmark generates temporary files, reads them in a child process, and polls peak RSS from the parent process.
+Fibrio rows iterate through records without retaining them; eager rows keep the parsed collection in memory.
+Peak RSS includes the Ruby VM baseline, so absolute numbers vary by Ruby version and platform.
+
+Example result on Ruby 4.0.0 arm64-darwin24 with 250,000 records:
+
+| Format | Reader | Input MiB | Records | Seconds | Peak RSS MiB |
+| --- | --- | ---: | ---: | ---: | ---: |
+| JSON | Fibrio | 20.07 | 250,000 | 14.710 | 39.4 |
+| JSON | JSON.parse(File.read) | 20.07 | 250,000 | 0.069 | 105.4 |
+| NDJSON | Fibrio | 20.07 | 250,000 | 0.220 | 25.6 |
+| NDJSON | File.readlines + JSON.parse | 20.07 | 250,000 | 0.182 | 127.6 |
+| CSV | Fibrio | 9.10 | 250,000 | 2.640 | 33.3 |
+| CSV | CSV.read(headers: true) | 9.10 | 250,000 | 0.826 | 192.8 |
+
+The tradeoff is intentional: Fibrio prioritizes bounded memory use for large inputs over loading everything as fast as possible.
+
 ## Known Limitations
 
 - Each individual record must fit in memory.
