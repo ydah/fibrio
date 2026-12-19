@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>fibrio</title>
-  <path fill="#2149a6" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#3b8cd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#18247b" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#296fd1" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M21 31h24l-5-5 M59 49H35l5 5 M21 40h38" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>fibrio — One record pulled from a stream</title>
+  <path stroke="#248881" stroke-width="7" fill="none" d="M8 23H72M8 40H40M8 57H36M8 74H62"/>
+  <rect fill="#0E485F" x="42" y="31" width="53" height="36" rx="8"/>
+  <path stroke="#6EF0D8" stroke-width="4" fill="none" d="M52 43H84M52 55H69"/>
+  <ellipse fill="#FFBB38" cx="84" cy="55" rx="4" ry="4"/>
 </svg>
