@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read one record at a time | fibrio</title>
+  <meta name="description" content="A small Ruby gem for reading large JSON array, NDJSON, and CSV inputs one record at a time.">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">fibrio</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/fibrio">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Read one record at a time</h1>
+    <p>A small Ruby gem for reading large JSON array, NDJSON, and CSV inputs one record at a time.</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 3.1.</p>
+      <pre><code>gem install fibrio</code></pre>
+      <a href="https://github.com/ydah/fibrio#installation">Installation on GitHub</a>
+      <a href="https://rubygems.org/gems/fibrio">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>Ruby</small></h2>
+      <pre tabindex="0"><code>Fibrio.open("data.json", format: :json) do |stream|
+  stream.each do |record|
+    process(record)
+  end
+end</code></pre>
+      <a href="https://github.com/ydah/fibrio#usage">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/fibrio">RubyGems</a>
+  <a href="https://github.com/ydah/fibrio#readme">README</a>
+  <a href="https://github.com/ydah/fibrio/issues">Issues</a>
+</footer>
+</body>
+</html>

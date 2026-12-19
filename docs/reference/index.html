@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | fibrio</title>
+  <meta name="description" content="A small Ruby gem for reading large JSON array, NDJSON, and CSV inputs one record at a time.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">fibrio</a>
+    <a href="https://github.com/ydah/fibrio">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a href="#supported-formats">Supported Formats</a>
+<a href="#known-limitations">Known Limitations</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/fibrio#readme">fibrio README on main</a>. Check the <a href="https://rubygems.org/gems/fibrio">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<pre><code class="language-ruby">Fibrio.open(&quot;data.json&quot;, format: :json) do |stream|
+  stream.each do |record|
+    process(record)
+  end
+end
+</code></pre>
+<p><code>each</code> returns an <code>Enumerator</code> when no block is given, so lazy chains work as expected:</p>
+<pre><code class="language-ruby">stream = Fibrio.open(&quot;data.json&quot;, format: :json)
+top10 = stream.each.lazy.select { |record| record[&quot;active&quot;] }.first(10)
+stream.close
+</code></pre>
+<p>CSV with no header row returns arrays:</p>
+<pre><code class="language-ruby">Fibrio.open(&quot;data.csv&quot;, format: :csv, headers: false) do |stream|
+  stream.each { |row| p row }
+end
+</code></pre>
+<p>String input is accepted as data when it is not an existing file path:</p>
+<pre><code class="language-ruby">Fibrio.open(&quot;[1,2,3]&quot;, format: :json) do |stream|
+  stream.each { |number| p number }
+end
+</code></pre>
+<p>Top-level JSON objects can stream an array nested at a known path:</p>
+<pre><code class="language-ruby">Fibrio.open('{&quot;payload&quot;:{&quot;records&quot;:[{&quot;id&quot;:1},{&quot;id&quot;:2}]}}', format: :json, path: %w[payload records]) do |stream|
+  stream.each { |record| p record[&quot;id&quot;] }
+end
+</code></pre>
+<p>NDJSON uses one JSON value per non-empty line:</p>
+<pre><code class="language-ruby">Fibrio.open(%({&quot;id&quot;:1}\n{&quot;id&quot;:2}\n), format: :ndjson) do |stream|
+  stream.each { |record| p record[&quot;id&quot;] }
+end
+</code></pre>
+<h2 id="supported-formats">Supported Formats</h2>
+<ul>
+<li>JSON: top-level arrays, or object-contained arrays selected with <code>path:</code>.</li>
+<li>NDJSON: blank lines are skipped. Each non-empty line is parsed with Ruby's standard <code>json</code> library.</li>
+<li>CSV: <code>headers: true</code> by default yields hashes. <code>headers: false</code> yields arrays. Quoted newlines are supported.</li>
+</ul>
+<h2 id="known-limitations">Known Limitations</h2>
+<ul>
+<li>Each individual record must fit in memory.</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/fibrio">RubyGems</a>
+  <a href="https://github.com/ydah/fibrio#readme">README</a>
+  <a href="https://github.com/ydah/fibrio/issues">Issues</a>
+</footer>
+</body>
+</html>
